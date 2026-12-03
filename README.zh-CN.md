@@ -30,7 +30,7 @@ Project Maintainer 希望让项目自身保存必要的知识，并在日常工�
 npx skills add AloneXY95/project-maintainer --skill project-maintainer -g
 ```
 
-在终端运行，或直接让 Agent 执行这条命令；若提示选择 Agent，请选择 Codex。`-g` 表示用户级安装，去掉则只安装到当前项目。[skills CLI](https://github.com/vercel-labs/skills) 需要 Node.js 22.20+；下方手动安装方式不需要 Node.js。安装器兼容其他 Agent 不代表本 Skill 已在这些宿主上完成行为验证。
+在终端运行，或直接让 Agent 执行这条命令；
 
 **手动安装：**
 
@@ -161,17 +161,6 @@ ORGANIZE 按 `DISCOVER → PLAN → EXECUTE → VERIFY → FINALIZE` 工作，�
 内置 `organize_check.py` 对照计划检查实际路径、盘点覆盖率和文件完整性。它不直接移动文件、不推断语义归属，也不自动回滚文件；恢复需要实际备份或逆操作记录。
 
 详细规则见 [文件整理](project-maintainer/references/organization.md) 和 [迁移计划与核验](project-maintainer/references/organize-plan.md)。
-
-## 使用边界与当前局限
-
-- 仅在授权范围内维护；重要批量调整前应有可恢复的材料。
-- 删除重要原始数据、不可恢复的结果和用途未明文件需要单独授权，Git、上传、同步及配置变更同样需要相应授权。
-- 核验器不能证明文件语义归属正确，也无法保证模型始终遵循规则或调用核验工具。
-- 已有目标合并、链接、junction、授权范围外的路径消费者等需要特殊处理。
-- 整理科研项目不会自动重新运行实验、模型或付费 API。
-- 复杂旧项目的重组仍属探索性能力。维护者早期真实使用反馈中，新项目持续维护的效果优于复杂旧项目的彻底整理。
-
-它不是后台文件监控器、自动备份工具、同步系统或强制安全边界。
 
 ## 反馈与贡献
 
