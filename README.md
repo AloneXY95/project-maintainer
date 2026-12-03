@@ -8,18 +8,17 @@ A reusable Agent Skill for keeping AI-driven software, research, and automation 
 
 ## Why Project Maintainer?
 
-AI agents can create files and implement changes quickly. Over time, however, project knowledge can become scattered across conversations, outputs can accumulate in unrelated directories, and a new session may have to reconstruct decisions that were already made.
+AI can quickly create code, experiment results, and deliverables. As a project progresses, however, important decisions can become scattered across conversations, and files can accumulate in unrelated directories. When a new session takes over, users often have to explain everything again.
 
-Project Maintainer helps keep that knowledge in the project itself. It combines lightweight, day-to-day maintenance with optional workflows for handoffs, audits, and restructuring existing projects.
+Project Maintainer aims to keep essential knowledge in the project itself and maintain its file structure throughout everyday work.
 
-- Start with a directory structure appropriate to the actual project, rather than a universal template.
-- Preserve important decisions, constraints, research findings, and next steps in project files.
-- Resume work from existing documentation and relevant evidence instead of depending on one conversation.
-- Reuse established directories and naming conventions, including when other skills generate artifacts.
-- Keep formal deliverables identifiable and easy to locate.
-- Restructure older projects with explicit plans, recovery records, and filesystem checks when needed.
+- Create directories based on actual needs, without imposing a universal template.
+- Record important decisions, constraints, research findings, and next steps promptly, even when no code changes.
+- Recover context from project documents and actual evidence in new sessions, preserving existing classifications and naming conventions.
+- Give formal deliverables clear locations and coordinate generation and delivery paths with other skills.
+- Reorganize legacy projects when needed, including migration planning and verification.
 
-It is designed for people who use AI agents as day-to-day project collaborators, including solo developers and researchers. Git is not required.
+It is designed for individual developers and researchers who regularly use AI agents to advance long-term projects. Git is not required.
 
 ## Installation
 
@@ -29,79 +28,58 @@ It is designed for people who use AI agents as day-to-day project collaborators,
 npx skills add AloneXY95/project-maintainer --skill project-maintainer -g
 ```
 
-Run this in your terminal, or ask your agent to run it. 
+Run this in your terminal, or ask your agent to run it.
 
-**Manual installation:**
+### Requirements
 
-Download and extract a release archive, or obtain a copy of this repository. Copy the **inner `project-maintainer/` directory**, including `SKILL.md`, `references/`, `scripts/`, and `agents/`, into one of these locations:
-
-| Scope | Destination |
-| --- | --- |
-| All projects for your user | `~/.agents/skills/project-maintainer/` |
-| One project only | `<your-project>/.agents/skills/project-maintainer/` |
-
-On Windows, `~` refers to your user home directory (normally `%USERPROFILE%`). See [OpenAI's installation reference](https://learn.chatgpt.com/docs/build-skills) for skill-directory conventions. If your Codex configuration uses a different skill location, use the location it actually discovers.
-
-The installed directory must contain `SKILL.md` directly, not another nested `project-maintainer/` directory.
-
-Start a new Codex session in the target project and try:
-
-```text
-Use $project-maintainer to inspect this project and explain how you would maintain it. Read-only for now.
-```
-
-For remote execution, install or make the skill available in the environment where the agent runs. Do not assume a local installation is automatically shared with another machine.
-
-### Requirements and compatibility
-
-- A skill-capable Codex environment with appropriate filesystem access.
-- Python 3.9+ for the included ORGANIZE plan verifier; it uses only the standard library.
-- No Git repository, third-party Python package, or separate API key is required by the skill itself.
-- The workflow supports Windows and macOS path considerations. Historical migration tests were reported on Windows; the two included synthetic suites were also rerun on macOS with Python 3.9.6 for this preparation. This does not validate other agent hosts or full agent-driven workflows.
-- The current skill instructions and reference documents are primarily in Chinese. English prompts are provided here; behavior in English-only sessions has not been systematically evaluated.
+- A skill-capable agent environment with appropriate filesystem permissions.
+- Python 3.9+ for the included ORGANIZE verifier; it uses only the standard library.
+- The skill itself does not require Git, third-party Python packages, or an additional API key.
 
 ## Quick start
 
-**New project:** explicitly invoke the skill when starting a long-lived project.
+**New project**
 
 ```text
 Use $project-maintainer to initialize this research project.
-Keep the structure lightweight and record how future sessions should resume.
+Keep the structure lightweight and establish an entry point for future sessions.
 ```
 
-**Existing project:** let it establish or reuse a project-level entry point.
+**Existing project**
 
 ```text
-Use $project-maintainer to set up ongoing maintenance for this existing project.
-Reuse the current structure where it makes sense.
+Use $project-maintainer to set up ongoing maintenance for this project.
+Reuse the existing directory structure wherever it makes sense.
 ```
 
-**Next session:** once the project has an appropriate `AGENTS.md` entry, open a new conversation in the same project and state your actual task.
+**Continue in a new conversation**
+
+If the project already has a suitable continuity entry in `AGENTS.md`, start a new conversation in the same project and state your task directly:
 
 ```text
-Continue the next experiment from the current project state.
+Continue the next experiment based on the project's current state.
 ```
 
-The agent should recover relevant project context and established directory conventions before proceeding. Explicitly invoke `$project-maintainer` if it is not selected automatically.
+The agent should first recover the context and directory conventions relevant to the current task. If the skill is not invoked automatically, explicitly specify `$project-maintainer`.
 
-For routine work, continue making ordinary requests. The intended workflow is lightweight maintenance during the task, not a full audit after every edit.
+For everyday work, make ordinary development, research, or documentation requests. There is no need to issue a full organization instruction each time.
 
 ## Six workflow modes
 
 | Mode | Purpose | Example |
 | --- | --- | --- |
-| INIT | Establish a minimal project structure and useful entry points | Initialize this project. |
-| RESUME | Recover relevant context, decisions, status, and directory conventions | Continue the previous task. |
-| MAINTAIN | Organize new files, record durable project knowledge, and track deliverables | Save this decision and finish the report. |
-| ORGANIZE | Investigate and restructure disorganized project files | Reorganize these completed projects by ownership and purpose. |
+| INIT | Initialize project structure and documentation entry points | Initialize this project. |
+| RESUME | Recover context, decisions, progress, and directory conventions | Continue the previous task. |
+| MAINTAIN | Organize everyday files, record project knowledge, and manage deliverables | Save this decision and finish the report. |
+| ORGANIZE | Investigate and reorganize the actual file structure | Organize these two legacy projects by ownership. |
 | CHECKPOINT | Record a stage's evidence, state, and handoff information | Prepare a handoff for the next session. |
-| AUDIT | Compare documentation, files, references, and actual evidence | Audit the project structure and deliverables, read-only. |
+| AUDIT | Check actual files, documentation, references, and deliverables | Inspect the directories and deliverables, read-only. |
 
-Modes can be combined within one task. INIT, RESUME, and MAINTAIN are designed to fit into everyday work; ORGANIZE, CHECKPOINT, and AUDIT are on-demand workflows. A normal checkpoint updates project records; an independent archive or ZIP is created only when requested.
+INIT, RESUME, and MAINTAIN fit into everyday project work. The other modes are invoked as needed, and multiple modes can be combined within one task. A normal checkpoint updates project records; a separate ZIP or snapshot is created on request.
 
-## What a maintained project can look like
+## Example directory structure
 
-This is an illustration, not a mandatory template.
+This is an illustration, not a fixed template.
 
 ```text
 research-project/
@@ -117,82 +95,58 @@ research-project/
 └── deliverables/
 ```
 
-`AGENTS.md` records project-specific instructions and where to start. `README.md` explains the project and its actual entry points. `STATUS.md` describes the current state and next actions. A `DELIVERABLES.md` index is optional; existing documentation can also track deliverables.
+`AGENTS.md` defines project conventions and where new sessions should begin. `README.md` provides the project overview and actual execution entry points. `STATUS.md` records the current state and next steps. When multiple deliverables or versions need tracking, use `DELIVERABLES.md` or an existing deliverables index.
 
-Small projects may need far fewer files. Existing equivalents and naming conventions should be reused, and empty folders or redundant records should not be created just to match an example.
+Simple projects do not need this many files. Reuse existing files that serve the same purpose, and avoid creating empty directories or duplicate documentation merely for consistency.
 
 ### Working with other skills
 
-A spreadsheet, PDF, or reporting skill may require a particular generation or delivery path. Project Maintainer distinguishes that path from the project's long-term home for the artifact.
+Spreadsheet, PDF, reporting, and other skills may have their own generation paths. Project Maintainer distinguishes build staging locations, long-term project storage, and user delivery locations.
 
-For example, when a spreadsheet is generated under a temporary output directory, the agent should use the project's existing results or deliverables directory where compatible with the generating skill's requirements. It should preserve mandatory paths, repair affected references, and avoid unnecessary duplicate outputs.
+For example, after a spreadsheet skill generates a finished artifact in a temporary output directory, the agent should follow the project's established deliverable organization while respecting that skill's mandatory requirements, repair affected references, and avoid unnecessary parallel directories and duplicate copies.
 
 ## Optional project and global instructions
 
-When adopting the skill in an existing project, ask the agent to add a short entry to its existing `AGENTS.md` without replacing unrelated instructions. For example (adapt file names to the real project):
+Ask the agent to append a short entry like the following to the project's existing `AGENTS.md`, adapting file names to the actual project and preserving existing conventions:
 
 ```text
 This project uses project-maintainer. At the start of a new session,
-read the relevant README, current status, and task evidence before
-proceeding. Reuse established directory and naming conventions.
-Record durable decisions and register verified deliverables as work proceeds.
+read the project README, current status, and task-related evidence,
+then proceed directly with the request. Reuse existing directory roles
+and naming conventions. Promptly record decisions with lasting value,
+and register and verify formal deliverables.
 ```
 
-If you want the behavior across projects, optionally append a short instruction to your user-level Codex instructions:
+To guide everyday maintenance across multiple long-term projects, you can also append the following to your global Codex instructions:
 
 ```text
-For existing long-lived projects, recover relevant context from project
-files before working. When a project uses project-maintainer, follow
-its conventions for maintaining project knowledge, files, and deliverables.
+When taking over an existing long-term project, first recover the
+necessary context from project files. For projects using
+project-maintainer, follow the skill to maintain project knowledge,
+files, and deliverables.
 ```
 
-Neither a global configuration change nor a background service is required. The skill operates during agent tasks; automatic invocation depends on the host and model.
+Global configuration is optional. The skill does not run continuously in the background, and automatic invocation depends on the host and model.
 
-## Advanced: restructuring an existing project
-
-For a project with misplaced modules, scattered deliverables, or overlapping output directories, try:
+## Advanced: reorganizing legacy projects
 
 ```text
-Use $project-maintainer to investigate and reorganize this project.
-Identify file ownership, reuse sensible existing structure, preserve original
-research evidence, and report the actual before/after directory layout.
+Use $project-maintainer to organize this existing project.
+Determine where files belong, reuse sensible structure, preserve research
+evidence, and show the actual before-and-after directory layouts.
 ```
 
-If you only want a proposal, explicitly request a read-only inventory and proposed target tree.
+If you only want a proposal, explicitly request a read-only inventory and target directory design.
 
-The ORGANIZE workflow follows:
+ORGANIZE follows `DISCOVER → PLAN → EXECUTE → VERIFY → FINALIZE`, covering inventory across and within projects, target tree design, plan sealing, actual file migration, reference repair, and acceptance checks.
 
-`DISCOVER → PLAN → EXECUTE → VERIFY → FINALIZE`
+The included `organize_check.py` checks actual paths, inventory coverage, and file integrity against the plan. It does not move files, infer semantic ownership, or automatically roll back changes; recovery requires actual backups or recorded inverse operations.
 
-It inventories file groups across project boundaries and within projects, designs a target structure, seals a plan and baseline, performs authorized migrations, checks the resulting layout and references, and updates documentation. The bundled `organize_check.py` verifies filesystem evidence against the plan. It does **not** move files, infer semantic ownership, or restore files by itself. Recovery requires separate backups or recorded inverse operations.
-
-For complex migrations, see [organization.md](project-maintainer/references/organization.md) and [organize-plan.md](project-maintainer/references/organize-plan.md).
-
-## Repository layout
-
-```text
-.
-├── README.md
-├── README.zh-CN.md
-├── CHANGELOG.md
-├── LICENSE
-├── VERSION
-├── RELEASE_NOTES.md
-├── .gitignore
-├── docs/validation/
-├── tests/
-└── project-maintainer/
-    ├── SKILL.md
-    ├── agents/openai.yaml
-    ├── references/
-    └── scripts/organize_check.py
-```
-
-The skill uses a concise entry point, task-specific reference documents, and a standard-library Python verifier for structural migrations.
+For detailed rules, see [File organization](project-maintainer/references/organization.md) and [Migration plans and verification](project-maintainer/references/organize-plan.md).
 
 ## Feedback and contributing
 
-Issues and pull requests are welcome. Useful reports include the agent host and OS, the skill version, the exact request, the expected behavior, and a small anonymized before/after directory tree. Please remove private paths, credentials, research data, and unrelated source code.
+Feedback through issues and pull requests is welcome. Include the skill version, platform, exact request, expected behavior, and anonymized before-and-after directory trees. Do not submit private paths, credentials, unpublished research data, or unrelated project source code.
 
 ## License
 
