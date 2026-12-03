@@ -32,32 +32,11 @@ npx skills add AloneXY95/project-maintainer --skill project-maintainer -g
 
 在终端运行，或直接让 Agent 执行这条命令；
 
-**手动安装：**
-
-下载并解压发布包，或取得本仓库副本。将仓库内层的 **`project-maintainer/` 文件夹**（包括 `SKILL.md`、`references/`、`scripts/` 和 `agents/`）复制到下列位置之一：
-
-| 范围 | 安装位置 |
-| --- | --- |
-| 用户级 | `~/.agents/skills/project-maintainer/` |
-| 项目级 | `<项目根目录>/.agents/skills/project-maintainer/` |
-
-Windows 下 `~` 对应用户主目录，通常是 `%USERPROFILE%`。可参照 [OpenAI 安装参考](https://learn.chatgpt.com/docs/build-skills)，若实际 Codex 配置使用其他可发现路径，以实际配置为准。安装后应能直接在该目录中找到 `SKILL.md`，不要重复嵌套一层同名目录。
-
-在目标项目中启动新 Codex 会话，尝试：
-
-```text
-使用 $project-maintainer 检查当前项目，说明后续应该如何维护。此次只读。
-```
-
-远程执行时，应在实际运行 Agent 的环境中安装或提供 Skill，不假定两台机器自动同步。
-
 ### 运行要求
 
-- 支持 Skill 且有适当文件权限的 Codex 环境。
+- 支持 Skill 且有适当文件权限的 Agent 环境。
 - ORGANIZE 的内置核验工具需要 Python 3.9+，仅使用标准库。
 - Skill 本身不要求 Git、第三方 Python 包或额外 API Key。
-- 考虑了 Windows 与 macOS 的路径差异；历史迁移测试报告来自 Windows，本次准备也在 macOS / Python 3.9.6 上重跑了两套内置合成测试。这不代表其他 Agent 宿主或完整 Agent 工作流已经验证。
-- 当前 Skill 指令和参考文档主要为中文；英文会话的效果尚未系统评估。
 
 ## 快速开始
 
