@@ -30,6 +30,79 @@ npx skills add AloneXY95/project-maintainer --skill project-maintainer -g
 
 Run this in your terminal, or ask your agent to run it.
 
+## Real-world usage
+
+Project Maintainer grew out of everyday AI-assisted research and development. As projects expanded across multiple conversations, scripts, experiment results, reports, temporary files, and historical records gradually accumulated, making projects harder to navigate and resume.
+
+The following examples are simplified from two real research projects: a legacy project developed before adopting Project Maintainer, and a newer project maintained with the skill from the beginning.
+
+### Without Project Maintainer
+
+```text
+research-project/
+├── configs/
+├── core/
+├── data/
+├── experiments/
+├── outputs/
+├── prompts/
+├── research/
+├── scripts/
+├── tests/
+├── troubleshooting/
+├── final-results/
+├── experiment-delivery/
+├── archived-materials/
+├── 01_check_environment.cmd
+├── 02_preview_run.cmd
+├── 03_analyze_only.cmd
+├── AGENTS.md
+├── README.md
+├── HANDOFF.md
+├── TASK_PROGRESS.md
+├── current_target.txt
+├── pending_results.txt
+├── cleanup_notes.md
+├── runtime_settings.json
+├── results_index.md
+└── ...
+```
+
+As the project evolved, files accumulated around different tasks and sessions. Related materials became scattered across directories, documentation grew, and locating the current deliverables required increasingly detailed knowledge of the project's history.
+
+### With Project Maintainer
+
+```text
+research-project/
+├── AGENTS.md
+├── README.md
+├── ROADMAP.md
+├── DELIVERABLES.md
+├── materials/
+└── collection/
+    └── official-sources/
+        ├── results/
+        ├── verification/
+        ├── scripts/
+        ├── logs/
+        ├── evidence/
+        ├── archive/
+        └── README.md
+```
+
+The newer project keeps its root focused on essential project context and major work areas. Each research task has its own organized workspace, with clear locations for results, scripts, verification records, evidence, logs, and historical artifacts.
+
+This makes it easier to:
+
+- Navigate the project without reading every file.
+- Locate formal deliverables and distinguish them from intermediate artifacts.
+- Preserve research decisions, evidence, and progress across conversations.
+- Resume work in a new agent session using existing project conventions.
+- Maintain a consistent structure as new tasks and results are added.
+
+These examples illustrate the project's intended everyday maintenance workflow. Directory structures remain adaptive to the needs of each project.
+
+**The goal is not to repeatedly clean up a messy project. It is to keep the project organized as it grows.**
 ### Requirements
 
 - A skill-capable agent environment with appropriate filesystem permissions.
