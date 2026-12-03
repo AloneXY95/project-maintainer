@@ -23,8 +23,6 @@ It is designed for people who use AI agents as day-to-day project collaborators,
 
 ## Installation
 
-### Codex
-
 **Quick install**
 
 ```bash
