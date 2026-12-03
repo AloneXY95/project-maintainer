@@ -31,7 +31,7 @@ It is designed for people who use AI agents as day-to-day project collaborators,
 npx skills add AloneXY95/project-maintainer --skill project-maintainer -g
 ```
 
-Run this in your terminal, or ask your agent to run it. Choose Codex if prompted. `-g` installs for your user; omit it for the current project only. The [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20+; manual installation below does not require Node.js. Installer compatibility does not imply that this Skill's behavior has been validated on every supported agent host.
+Run this in your terminal, or ask your agent to run it. 
 
 **Manual installation:**
 
@@ -169,17 +169,6 @@ The ORGANIZE workflow follows:
 It inventories file groups across project boundaries and within projects, designs a target structure, seals a plan and baseline, performs authorized migrations, checks the resulting layout and references, and updates documentation. The bundled `organize_check.py` verifies filesystem evidence against the plan. It does **not** move files, infer semantic ownership, or restore files by itself. Recovery requires separate backups or recorded inverse operations.
 
 For complex migrations, see [organization.md](project-maintainer/references/organization.md) and [organize-plan.md](project-maintainer/references/organize-plan.md).
-
-## Safety, limitations, and expectations
-
-- Keep operations within the authorized project and delivery scope. Review backups before major moves, especially when there is no reliable version history.
-- Important original data, irrecoverable results, and files of unknown purpose require separate authorization before deletion. Git operations, uploads, and configuration changes are not implicitly authorized.
-- The verifier checks paths, plan coverage, and file hashes within its supported topology. It cannot establish the semantic correctness of project ownership or detect every mistaken grouping. A model can also fail to follow a workflow or skip the verifier.
-- Existing destination merges, symlinks, junctions, and inaccessible or external consumers require special handling; some cases require an equivalent manual verification process.
-- Research experiments and paid API calls are not automatically restarted just because a project is being organized.
-- Real-world legacy-project restructuring remains experimental. The maintainer's early experience is more encouraging for starting and continuously maintaining new projects than for fully reorganizing complex historical ones.
-
-This is a workflow skill, not a filesystem security boundary, unattended file watcher, backup service, or guaranteed synchronization system.
 
 ## Repository layout
 
