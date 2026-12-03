@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Maintainer"
+  short_description: "Maintain project structure, status, and handoffs"
+  default_prompt: "Use $project-maintainer to resume this project from its files."

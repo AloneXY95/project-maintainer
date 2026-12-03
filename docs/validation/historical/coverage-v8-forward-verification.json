@@ -1,0 +1,11 @@
+{
+  "files": 1034,
+  "groups": 10,
+  "moves": 7,
+  "moved_files": 1031,
+  "unchanged_payloads": 1032,
+  "homogeneous_files": 1025,
+  "links": 5,
+  "rollback_exact": true,
+  "cli_output": "Stock count check: 12"
+}

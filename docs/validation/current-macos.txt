@@ -1,0 +1,13 @@
+2026-12-03; macOS; Python 3.9.6
+Command: python3 -B tests/run.py
+
+[coverage-v8-forward] exit=0
+STRUCTURE VERIFIED: 10 groups, 3 recorded acceptance checks
+[coverage-v8-final] exit=0
+STRUCTURE VERIFIED: 9 groups, 1 recorded acceptance checks
+final uncovered entry and integrity drift rejected
+all planned moves pass individually, but known deferred group blocks whole verification
+omitted wrong-project group blocks seal; completing subset cannot verify
+inventory decision without a plan item rejected
+new uncovered item between seal and begin rejected
+Both existing synthetic suites passed.

@@ -1,0 +1,10 @@
+{
+  "SKILL.md": "543935df3d7276f7140489f2a6a18191615f832040544469df5c85d6e418f516",
+  "agents/openai.yaml": "6d0c9f8d9dfd6c07dc07848f9f46db8afc85bf42039c45f8e4a33f9472c520f0",
+  "references/continuity.md": "bf5bfe576ff843027b3bdf092ce9c7321585adb4aba2d71e4d9225b0bbfaa83d",
+  "references/organization.md": "fa3e3fb03d11ed990a67ee2d3f4a700d10eac4fbaf0778472d1d1f0221b9a5ad",
+  "references/organize-plan.md": "b8a9dfb6b3b7dc5217000398b8b0ece0a75296663ff856ecd7dfe6a05fd24b1d",
+  "references/project-docs.md": "5bd63457bffe995a7c33ca72ce5547f4b7f69e8d538aabb8efe695969f25df28",
+  "references/verification.md": "7050ff66b59399db30bff6d11c1e2c0470241ad0caab5975166de1a7e651f6f5",
+  "scripts/organize_check.py": "aa82109cfcb824b346595c226e8fbc366cb052ff8a4eb016d930243c2bbfcb5b"
+}
