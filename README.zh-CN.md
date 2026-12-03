@@ -24,6 +24,25 @@ Project Maintainer 希望让项目自身保存必要的知识，并在日常工�
 
 ## 安装
 
+**让 Agent 安装：** 复制下面这段话发给 Codex 即可：
+
+```text
+请从官方仓库安装 project-maintainer Skill：
+https://github.com/AloneXY95/project-maintainer
+使用 v0.1.0 发布标签，仅安装仓库内层 project-maintainer/ 文件夹，
+包含 SKILL.md、references/、scripts/ 和 agents/。
+请安装到你实际运行环境中的用户级 Skill 目录，使用当前 Codex 确实能发现的
+位置（通常为 ~/.agents/skills/project-maintainer/）。如果有内置 Skill
+安装器，优先使用，并明确指定版本、子目录和安装位置。
+如果已经安装，先比较内容，存在差异时在覆盖前询问我。
+安装后检查文件结构，告诉我实际安装路径、Codex 是否发现该 Skill，
+以及是否需要开启新会话。安装过程中不要初始化或整理我的项目。
+```
+
+Agent 需要具备联网和写入安装目录的权限。以上提示词面向 Codex，其他 Agent 宿主的安装方式尚未验证。
+
+**手动安装：**
+
 下载并解压发布包，或取得本仓库副本。将仓库内层的 **`project-maintainer/` 文件夹**（包括 `SKILL.md`、`references/`、`scripts/` 和 `agents/`）复制到下列位置之一：
 
 | 范围 | 安装位置 |

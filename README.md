@@ -25,6 +25,27 @@ It is designed for people who use AI agents as day-to-day project collaborators,
 
 ### Codex
 
+**Install with your agent:** copy and send the following prompt to Codex:
+
+```text
+Install the project-maintainer Skill from the official repository:
+https://github.com/AloneXY95/project-maintainer
+Use release tag v0.1.0 and install only the inner project-maintainer/ folder,
+including SKILL.md, references/, scripts/, and agents/.
+Install it for my user in the environment where you run, using a Skill
+location this Codex installation actually discovers (normally
+~/.agents/skills/project-maintainer/). Use the built-in skill installer
+if available, with the version, subdirectory, and destination set explicitly.
+If already installed, compare it first and ask before replacing different files.
+Verify the installed file structure and report the actual installation path
+and whether Codex discovers the Skill. Tell me if a new session is needed.
+Do not initialize or reorganize my projects as part of installation.
+```
+
+The agent needs network and filesystem permissions to complete installation. This prompt targets Codex; installation in other agent hosts has not been verified.
+
+**Manual installation:**
+
 Download and extract a release archive, or obtain a copy of this repository. Copy the **inner `project-maintainer/` directory**, including `SKILL.md`, `references/`, `scripts/`, and `agents/`, into one of these locations:
 
 | Scope | Destination |
